@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Naija AI Translator — bi-directional translation between English, Hausa, Yorùbá and Igbo powered by NLLB-200.">
+  <meta name="theme-color" content="#0d5c46">
+  <title>Naija AI Translator</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Naija AI Translator home">
+        <span class="brand-mark" aria-hidden="true">NA</span>
+        <span>Naija AI Translator</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#translator">Translator</a>
+        <a href="#about">About</a>
+      </nav>
+      <span class="status-pill" id="model-status" title="Service status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Checking service…</span>
+      </span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BSc Computer Science · Nasarawa State University, Keffi</p>
+          <h1>Translation that speaks <em>Naija.</em></h1>
+          <p class="hero-lead">Move between English, Hausa, Yorùbá and Igbo through a hosted translation API. No model download, no sign-up. Just type and translate.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#translator">Start translating <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#about">How it works</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>4</dt><dd>languages</dd></div>
+            <div><dt>12</dt><dd>directions</dd></div>
+            <div><dt>API</dt><dd>hosted translation</dd></div>
+          </dl>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring art-ring-one"></div>
+          <div class="art-ring art-ring-two"></div>
+          <div class="art-card">
+            <span class="art-label">Live translation</span>
+            <p class="art-source">“Barka da safiya.”</p>
+            <span class="art-arrow" aria-hidden="true">↓</span>
+            <p class="art-target">“Good morning.”</p>
+            <div class="art-chips"><span>Hausa</span><span>English</span><span>Yorùbá</span><span>Igbo</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="translator" class="translator-section" aria-labelledby="translator-title">
+        <div class="section-heading">
+          <p class="eyebrow">The translator</p>
+          <h2 id="translator-title">Pick two languages. Say what you mean.</h2>
+        </div>
+
+        <div class="translator-card">
+          <form id="translate-form" novalidate>
+            <div class="language-grid">
+              <div class="field">
+                <label for="source">Source language</label>
+                <select id="source" name="source">
+                  <option value="English" selected>English</option>
+                  <option value="Hausa">Hausa</option>
+                  <option value="Yorùbá">Yorùbá</option>
+                  <option value="Igbo">Igbo</option>
+                </select>
+              </div>
+              <button type="button" class="swap-button" id="swap" aria-label="Swap source and target languages" title="Swap languages">⇄</button>
+              <div class="field">
+                <label for="target">Target language</label>
+                <select id="target" name="target">
+                  <option value="English">English</option>
+                  <option value="Hausa" selected>Hausa</option>
+                  <option value="Yorùbá">Yorùbá</option>
+                  <option value="Igbo">Igbo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="source-text">Enter source text</label>
+                <span class="counter" id="char-count">0 / 2000</span>
+              </div>
+              <textarea id="source-text" name="text" maxlength="2000" rows="6" placeholder="Type or paste text here…"></textarea>
+            </div>
+
+            <fieldset class="context-field">
+              <legend>Context preference <span class="muted">(display only)</span></legend>
+              <div class="segmented">
+                <label><input type="radio" name="context" value="Formal" checked><span>Formal</span></label>
+                <label><input type="radio" name="context" value="Colloquial"><span>Colloquial</span></label>
+                <label><input type="radio" name="context" value="Slang"><span>Slang</span></label>
+              </div>
+            </fieldset>
+            <p class="hint">Context labels do not change model behaviour or guarantee style control.</p>
+
+            <div class="actions">
+              <button type="submit" class="button button-primary" id="translate-button">Translate <span aria-hidden="true">→</span></button>
+              <button type="button" class="button button-quiet" id="clear-button">Clear</button>
+              <span class="shortcut">Ctrl / ⌘ + Enter</span>
+            </div>
+          </form>
+
+          <div class="result-panel" aria-live="polite">
+            <div class="result-heading">
+              <h3>Translated text</h3>
+              <div class="result-actions">
+                <button type="button" class="icon-button" id="copy-button" disabled>Copy</button>
+                <button type="button" class="icon-button" id="download-button" disabled>Download</button>
+              </div>
+            </div>
+            <div class="output is-empty" id="output">Your translation will appear here.</div>
+            <p class="meta" id="meta"></p>
+            <p class="error-message" id="error" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="eyebrow">Under the hood</p>
+          <h2 id="about-title">A research demo, built honestly.</h2>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <span class="about-number">01</span>
+            <h3>Hosted translation API</h3>
+            <p>Requests go to Google Translate's hosted service, so the site stays small and runs on any host. All four languages and twelve directions work without local weights.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-number">02</span>
+            <h3>Real outputs only</h3>
+            <p>Every translation is generated at request time. Nothing is pre-recorded, and no accuracy scores are claimed. Service output may contain errors.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-number">03</span>
+            <h3>Non-commercial research</h3>
+            <p>Built as an undergraduate demonstration. The original project used NLLB-200 (CC BY-NC 4.0); this hosted build calls a translation API instead. Keep usage educational and non-commercial.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Naija AI Translator · Undergraduate research demo</span>
+      <span>Powered by Google Translate · research demo</span>
+    </footer>
+  </div>
+</body>
+</html>
